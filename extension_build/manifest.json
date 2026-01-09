@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "SurGU Moodle ZZZ Skin",
+  "version": "1.0",
+  "description": "Zenless Zone Zero styled skin for SurGU Moodle login page",
+  "content_scripts": [
+    {
+      "matches": ["*://lms.surgu.ru/login/index.php*"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["back.jpg"],
+      "matches": ["*://lms.surgu.ru/*"]
+    }
+  ]
+}

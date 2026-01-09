@@ -1,0 +1,565 @@
+/* 
+   ZZZ Style Theme for SurGu LMS
+   Style: Urban Cyberpunk / New Eridu Interface
+*/
+
+/* @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Rajdhani:wght@500;700&display=swap'); */
+/* Note: Imports in content scripts might not work as expected depending on CSP. 
+   Ideally fonts should be bundled or loaded via link injection in content.js.
+   For now we keep it comments or assume it works if we add it to manifest (not added yet).
+   Better approach: Inject the link tag in content.js */
+
+:root {
+    /* Цветовая палитра */
+    --zzz-acid-green: #D7F910;
+    --zzz-yellow: #FACD00;
+    --zzz-black: #0a0a0a;
+    --zzz-dark-grey: #1a1a1a;
+    --zzz-grey: #2d2d2d;
+    --zzz-light-grey: #8c8c8c;
+    --zzz-white: #f0f0f0;
+    --zzz-error: #ff3333;
+
+    /* Шрифты */
+    --font-main: 'Chakra Petch', sans-serif;
+    --font-mono: 'Rajdhani', monospace;
+
+    /* Размеры */
+    --border-radius-sm: 4px;
+    --card-width: 420px;
+}
+
+/* Hide original content */
+body>*:not(#zzz-root):not(script) {
+    display: none !important;
+}
+
+/* Base styles applied to our container instead of body to avoid conflicts, 
+   but we want to take over the screen. */
+.zzz-wrapper {
+    width: 100vw;
+    height: 100vh;
+    font-family: var(--font-main);
+    background-color: var(--zzz-black);
+    color: var(--zzz-white);
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99999;
+    /* High z-index to stay on top */
+}
+
+/* ... Copied styles below ... */
+
+* {
+    box-sizing: border-box;
+}
+
+/* --- BACKGROUND LAYERS --- */
+.background-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.bg-image {
+    width: 100%;
+    height: 100%;
+    /* Use chrome-extension URL */
+    background-image: url('chrome-extension://__MSG_@@extension_id__/back.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(40%) contrast(110%) brightness(0.6) blur(2px);
+    transform: scale(1.05);
+}
+
+.overlay-scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.15) 1px,
+            transparent 1px,
+            transparent 3px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.overlay-vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 30%, #000 100%);
+    z-index: 2;
+}
+
+/* --- SCREEN UI CORNERS --- */
+.screen-corner {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--zzz-acid-green);
+    letter-spacing: 1px;
+    opacity: 0.8;
+    z-index: 10;
+    text-shadow: 0 0 5px rgba(215, 249, 16, 0.5);
+}
+
+.top-left {
+    top: 20px;
+    left: 20px;
+    border-top: 2px solid var(--zzz-acid-green);
+    border-left: 2px solid var(--zzz-acid-green);
+    padding: 5px 10px;
+}
+
+.top-right {
+    top: 20px;
+    right: 20px;
+    border-top: 2px solid var(--zzz-acid-green);
+    border-right: 2px solid var(--zzz-acid-green);
+    padding: 5px 10px;
+}
+
+.bottom-left {
+    bottom: 20px;
+    left: 20px;
+    border-bottom: 2px solid var(--zzz-acid-green);
+    border-left: 2px solid var(--zzz-acid-green);
+    padding: 5px 10px;
+}
+
+.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    border-bottom: 2px solid var(--zzz-acid-green);
+    border-right: 2px solid var(--zzz-acid-green);
+    padding: 5px 10px;
+}
+
+.status-online {
+    color: var(--zzz-yellow);
+    font-weight: bold;
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* --- MAIN CONTAINER --- */
+.zzz-interface-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+}
+
+/* --- LOGIN CARD --- */
+.login-card {
+    width: var(--card-width);
+    background: rgba(18, 18, 18, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--zzz-grey);
+    padding: 40px;
+    position: relative;
+    clip-path: polygon(0 0,
+            100% 0,
+            100% calc(100% - 20px),
+            calc(100% - 20px) 100%,
+            0 100%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: var(--zzz-acid-green);
+}
+
+/* --- HEADER / LOGO --- */
+.card-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.surgu-logo {
+    font-size: 48px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--zzz-white);
+    letter-spacing: 2px;
+    margin: 0;
+    position: relative;
+    display: inline-block;
+}
+
+.logo-sub {
+    display: block;
+    font-family: var(--font-mono);
+    color: var(--zzz-acid-green);
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: -5px;
+}
+
+/* --- FORM ELEMENTS --- */
+.zzz-input-group {
+    margin-bottom: 25px;
+}
+
+.zzz-input-label {
+    display: block;
+    font-family: var(--font-mono);
+    color: var(--zzz-light-grey);
+    font-size: 12px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.input-wrapper {
+    position: relative;
+    background: var(--zzz-dark-grey);
+    border: 1px solid var(--zzz-grey);
+    transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--zzz-acid-green);
+    background: #000;
+    box-shadow: 0 0 10px rgba(215, 249, 16, 0.1);
+}
+
+.input-wrapper input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 15px;
+    color: var(--zzz-white);
+    font-family: var(--font-main);
+    font-size: 16px;
+    outline: none;
+}
+
+.input-deco-corner {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    border-bottom: 2px solid var(--zzz-light-grey);
+    border-right: 2px solid var(--zzz-light-grey);
+    transition: border-color 0.3s;
+}
+
+.input-wrapper:focus-within .input-deco-corner {
+    border-color: var(--zzz-acid-green);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--zzz-light-grey);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.toggle-password:hover {
+    color: var(--zzz-white);
+}
+
+/* --- BUTTONS --- */
+.zzz-btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: var(--zzz-acid-green);
+    border: none;
+    color: var(--zzz-black);
+    font-family: var(--font-main);
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+.zzz-btn-primary:hover {
+    background: var(--zzz-yellow);
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(250, 205, 0, 0.4);
+}
+
+.zzz-btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.btn-deco {
+    font-family: var(--font-mono);
+    letter-spacing: -2px;
+}
+
+/* --- LINKS & FOOTER --- */
+.form-footer {
+    margin-top: 15px;
+    text-align: right;
+}
+
+.zzz-link {
+    color: var(--zzz-light-grey);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.zzz-link:hover {
+    color: var(--zzz-acid-green);
+}
+
+.warning-link .icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 14px;
+    font-size: 12px;
+}
+
+.card-footer-info {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--zzz-grey);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--zzz-light-grey);
+    font-family: var(--font-mono);
+}
+
+.lang-selector {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.lang-selector:hover {
+    color: var(--zzz-white);
+}
+
+.cookie-notice a {
+    color: var(--zzz-light-grey);
+    text-decoration: none;
+}
+
+.cookie-notice a:hover {
+    text-decoration: underline;
+}
+
+/* --- SUPPORT FAB --- */
+.support-fab {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--zzz-dark-grey);
+    border: 1px solid var(--zzz-acid-green);
+    color: var(--zzz-acid-green);
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.support-fab:hover {
+    background: var(--zzz-acid-green);
+    color: var(--zzz-black);
+    bottom: -55px;
+}
+
+.fab-icon {
+    background: rgba(255, 255, 255, 0.1);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+/* --- ZZZ MODAL --- */
+.zzz-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 100000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.zzz-modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.zzz-modal-window {
+    width: 600px;
+    max-width: 90%;
+    background: var(--zzz-dark-grey);
+    border: 1px solid var(--zzz-acid-green);
+    box-shadow: 0 0 30px rgba(215, 249, 16, 0.2);
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+
+.zzz-modal-overlay.active .zzz-modal-window {
+    transform: scale(1);
+}
+
+.zzz-modal-header {
+    background: rgba(215, 249, 16, 0.1);
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--zzz-grey);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.zzz-modal-title {
+    color: var(--zzz-acid-green);
+    font-family: var(--font-main);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.zzz-modal-close {
+    background: transparent;
+    border: none;
+    color: var(--zzz-light-grey);
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.zzz-modal-close:hover {
+    color: var(--zzz-acid-green);
+}
+
+.zzz-modal-body {
+    padding: 20px;
+    color: var(--zzz-white);
+    font-family: var(--font-main);
+    font-size: 14px;
+    line-height: 1.6;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.zzz-modal-body p {
+    margin-bottom: 15px;
+}
+
+.zzz-modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid var(--zzz-grey);
+    text-align: right;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.zzz-modal-btn {
+    background: var(--zzz-acid-green);
+    color: var(--zzz-black);
+    border: none;
+    padding: 10px 25px;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
+    transition: all 0.2s;
+}
+
+.zzz-modal-btn:hover {
+    background: var(--zzz-white);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Scrollbar for modal body */
+.zzz-modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.zzz-modal-body::-webkit-scrollbar-track {
+    background: var(--zzz-black);
+}
+
+.zzz-modal-body::-webkit-scrollbar-thumb {
+    background: var(--zzz-grey);
+}
+
+.zzz-modal-body::-webkit-scrollbar-thumb:hover {
+    background: var(--zzz-acid-green);
+}
